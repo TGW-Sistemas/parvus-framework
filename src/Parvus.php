@@ -20,6 +20,9 @@
         private $aApp = array();
         private $request,$routes,$controller;
 
+        /** Action resolvida para a requisição atual (ex.: actionPostForm), disponível já no construtor do controller */
+        public static $acao = NULL;
+
         /**
          * Parvus constructor.
          * @param null $environment
@@ -326,6 +329,8 @@
 
             if (class_exists($namespaceController))
             {
+                self::$acao = $method;
+
                 $class = new $namespaceController();
 
                 if (method_exists($class,$method))
